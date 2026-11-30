@@ -1,6 +1,6 @@
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
 class Element {
- constructor(){this.children=[];this.scrollLeft=0;this.attrs={};this.listeners={};}
+ constructor(){this.children=[];this.scrollLeft=0;this.attrs={};this.listeners={};this.style={};}
  append(...children){this.children.push(...children);}
  replaceChildren(...children){this.children=children;}
  setAttribute(k,v){this.attrs[k]=v;}
@@ -24,8 +24,10 @@ card._forecast=Array.from({length:24},(_,h)=>({datetime:"2026-12-01T"+String(h).
 card._render();
 const hours=card.shadowRoot.querySelector(".hours").children;
 assert.equal(card.shadowRoot.querySelector(".hours").hidden,true);
+assert.equal(card.shadowRoot.querySelector(".daily-description").hidden,true);
 card.shadowRoot.querySelector(".summary").listeners.click({target:{closest:()=>null}});
 assert.equal(card.shadowRoot.querySelector(".hours").hidden,false);
+assert.equal(card.shadowRoot.querySelector(".daily-description").hidden,false);
 card.shadowRoot.querySelector(".summary").listeners.keydown({target:{closest:()=>null},key:"Enter",preventDefault(){}});
 assert.equal(card.shadowRoot.querySelector(".hours").hidden,true);
 assert.equal(hours.length,16);

@@ -89,6 +89,8 @@ class BomForecastCard extends HTMLElement {
     if(!this._config)return;
     const root=this.shadowRoot,scroller=root.querySelector(".hours"),saved=scroller.scrollLeft;
     scroller.hidden=!this._expanded;
+    root.querySelector('.daily-description').hidden=!this._expanded;
+    root.querySelector('.tabs-row').style.marginBottom=this._expanded?'8px':'0';
     for(const selector of [".daily",".daily-description"]){const button=root.querySelector(selector);button.setAttribute("aria-expanded",String(this._expanded));button.setAttribute("aria-label",this._expanded?"Hide hourly forecast":"Show hourly forecast");}
     const tabs=root.querySelector(".tabs");tabs.replaceChildren();
     for(let offset=0;offset<Math.max(1,Math.min(8,this._config.days||3));offset++){
