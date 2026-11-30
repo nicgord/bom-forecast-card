@@ -1,0 +1,7 @@
+{
+  "name": "bom-forecast-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compact daily and expandable hourly weather card for Home Assistant",
+  "scripts": { "test": "node test.cjs" }
+}
